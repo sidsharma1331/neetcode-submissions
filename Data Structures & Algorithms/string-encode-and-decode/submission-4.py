@@ -1,0 +1,22 @@
+class Solution:
+
+    def encode(self, strs: List[str]) -> str:
+        ans = []
+        for s in strs:
+            ans.append(str(len(s)))
+            ans.append("#")
+            ans.append(s)
+        return "".join(ans)
+    def decode(self, s: str) -> List[str]:
+        i = 0
+        ans = []
+        while i < len(s):
+            j = i
+            while s[j]!='#':
+                j+=1
+            l = int(s[i:j])
+            i = j+1
+            j = i+l
+            ans.append(s[i:j])
+            i = j
+        return ans
